@@ -2,7 +2,7 @@
   "name": "google-apps-script",
   "displayName": "Google Apps Script",
   "description": "Build Google Apps Script projects in VS Code",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "labnol",
   "engines": {
     "vscode": "^1.90.0"
@@ -47,6 +47,33 @@
     }
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "googleAppsScript.openEditor",
+        "title": "Open in Apps Script Editor",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openExecutions",
+        "title": "Open Executions",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openTriggers",
+        "title": "Open Triggers",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openProjectSettings",
+        "title": "Open Project Settings",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.copyScriptId",
+        "title": "Copy Script ID",
+        "category": "Google Apps Script"
+      }
+    ],
     "languages": [
       {
         "id": "javascript",
