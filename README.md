@@ -18,6 +18,14 @@ If your project installs its own copy of `@types/google-apps-script`, the extens
 
 ![The three valid runtimeVersion values offered inside appsscript.json.](images/manifest.png)
 
+### Advanced services check
+
+`Drive`, `Gmail`, `Sheets` and the other [advanced services](https://developers.google.com/apps-script/guides/services/advanced) only work after the manifest enables them. The extension underlines a service that the nearest `appsscript.json`, in the file's folder or above it, does not enable. A quick fix adds the service to that manifest and saves it.
+
+![A warning under Drive in Drive.Files.list, saying that appsscript.json does not enable the service, with a Quick Fix link below it.](images/advanced-services.png)
+
+If the script uses a standard Google Cloud project, enable the API in that project as well.
+
 ### Snippets
 
 Type a prefix in a JavaScript file and press `Tab`.

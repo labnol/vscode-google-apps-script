@@ -18,7 +18,7 @@
     "theme": "dark"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "package": "npx @vscode/vsce package",
     "publish": "npx @vscode/vsce publish",
     "deploy": "npm run package && npm run publish"
@@ -34,6 +34,18 @@
     "google sheets",
     "google workspace"
   ],
+  "main": "./extension/index.js",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "contributes": {
     "languages": [
       {
