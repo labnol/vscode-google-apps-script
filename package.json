@@ -18,6 +18,7 @@
     "theme": "dark"
   },
   "scripts": {
+    "test": "node --test",
     "package": "npx vsce package",
     "publish": "npx vsce publish",
     "deploy": "npm run package && npm run publish"
@@ -57,6 +58,19 @@
         "language": "javascript",
         "path": "./snippets/apps-script.json"
       }
+    ],
+    "typescriptServerPlugins": [
+      {
+        "name": "apps-script-types-plugin",
+        "enableForWorkspaceTypeScriptVersions": true
+      }
     ]
+  },
+  "dependencies": {
+    "@types/google-apps-script": "^2.0.19",
+    "apps-script-types-plugin": "file:./typescript-plugin"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
   }
 }

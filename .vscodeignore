@@ -1,0 +1,4 @@
+.vscode/**
+.gitignore
+typescript-plugin/**
+**/*.test.js
