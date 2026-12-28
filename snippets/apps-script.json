@@ -3,7 +3,7 @@
     "prefix": "onOpen",
     "description": "Simple trigger that adds a custom menu when the file opens",
     "body": [
-      "function onOpen() {",
+      "function onOpen(e) {",
       "  SpreadsheetApp.getUi()",
       "    .createMenu('${1:Menu}')",
       "    .addItem('${2:Item}', '${3:functionName}')",

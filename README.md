@@ -1,6 +1,6 @@
 # Google Apps Script for VS Code
 
-The [Google Apps Script extension](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script) adds Apps Script support to Visual Studio Code. It works in any folder that has an `appsscript.json` or `.clasp.json` file, and there is nothing to configure.
+The [Google Apps Script extension](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script) adds Apps Script support to Visual Studio Code. It turns on when the folder you open has an `appsscript.json` or `.clasp.json` file, at the top level or one folder down such as `src`, and there is nothing to configure.
 
 ## Features
 
@@ -8,11 +8,11 @@ The [Google Apps Script extension](https://marketplace.visualstudio.com/items?it
 
 `SpreadsheetApp`, `GmailApp`, `DriveApp` and the other Apps Script services get completions, parameter hints and inline documentation, without an `npm install`. The types come from [@types/google-apps-script](https://www.npmjs.com/package/@types/google-apps-script) and ship inside the extension.
 
-If your project installs its own copy of `@types/google-apps-script`, the extension steps aside and VS Code uses your copy.
+If your project installs its own copy of `@types/google-apps-script`, the extension loads your copy in place of the bundled one.
 
 ### Help with the manifest
 
-`appsscript.json` and `.clasp.json` get completions, hover documentation and validation, so a misspelled field or a wrong value is underlined as you type.
+`appsscript.json` and `.clasp.json` get completions, hover documentation and validation, so a wrong value is underlined as you type.
 
 ### Snippets
 
