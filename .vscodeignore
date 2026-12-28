@@ -9,3 +9,4 @@ node_modules/typescript/**
 !node_modules/typescript/lib/typescript.js
 !node_modules/typescript/LICENSE.txt
 !node_modules/typescript/ThirdPartyNoticeText.txt
+scripts/**
