@@ -9,9 +9,8 @@
   },
   "license": "MIT",
   "categories": [
-    "Extension Packs",
-    "Language Packs",
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets"
   ],
   "icon": "logo.png",
   "galleryBanner": {
@@ -33,26 +32,5 @@
     "google cloud",
     "google sheets",
     "google workspace"
-  ],
-  "extensionPack": [
-    "ban.spellright",
-    "ChakrounAnas.turbo-console-log",
-    "chrisdias.vscode-opennewinstance",
-    "christian-kohler.npm-intellisense",
-    "christian-kohler.path-intellisense",
-    "dbaeumer.vscode-eslint",
-    "dracula-theme.theme-dracula",
-    "eamodio.gitlens",
-    "eg2.vscode-npm-script",
-    "emmanuelbeziat.vscode-great-icons",
-    "esbenp.prettier-vscode",
-    "humao.rest-client",
-    "natqe.reload",
-    "nhoizey.gremlins",
-    "vscodevim.vim",
-    "github.remotehub",
-    "oouo-diogo-perdigao.docthis",
-    "juanallo.vscode-dependency-cruiser",
-    "iulian-radu-at.find-unused-exports"
   ]
 }
