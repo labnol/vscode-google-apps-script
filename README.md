@@ -18,6 +18,16 @@ If your project installs its own copy of `@types/google-apps-script`, the extens
 
 ![The three valid runtimeVersion values offered inside appsscript.json.](images/manifest.png)
 
+### Find missing OAuth scopes
+
+If you list `oauthScopes` in `appsscript.json`, VS Code underlines calls that need a missing permission. Open Quick Fix (`Cmd+.` on macOS or `Ctrl+.` on Windows and Linux) to add the suggested scope to the nearest manifest. For example, `UrlFetchApp.fetch()` needs `script.external_request`.
+
+![VS Code underlines fetch in UrlFetchApp.fetch and offers to add script.external_request to appsscript.json.](images/oauth-scopes.png)
+
+The check recognizes alternative scopes. For example, `SpreadsheetApp.getActiveSpreadsheet()` accepts either `spreadsheets.currentonly` or `spreadsheets`, while `openById()` needs `spreadsheets`.
+
+The extension checks [supported methods](typescript-plugin/scopes/rules.json) offline, including selected calls to enabled advanced services. If you omit `oauthScopes`, [Apps Script detects scopes automatically](https://developers.google.com/apps-script/concepts/scopes) and the extension leaves the manifest alone.
+
 ### Advanced services check
 
 `Drive`, `Gmail`, `Sheets` and the other [advanced services](https://developers.google.com/apps-script/guides/services/advanced) only work after the manifest enables them. The extension underlines a service that the nearest `appsscript.json`, in the file's folder or above it, does not enable. A quick fix adds the service to that manifest and saves it.

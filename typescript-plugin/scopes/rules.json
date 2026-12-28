@@ -1,0 +1,455 @@
+[
+  {
+    "scopes": [
+      "userinfo.email"
+    ],
+    "methods": {
+      "base.Session": "getActiveUser getEffectiveUser getUser"
+    }
+  },
+  {
+    "scopes": [
+      "script.container.ui"
+    ],
+    "methods": {
+      "base.Ui": "showDialog showModalDialog showModelessDialog showSidebar",
+      "spreadsheet.Spreadsheet": "show"
+    }
+  },
+  {
+    "scopes": [
+      "calendar",
+      "https://www.google.com/calendar/feeds"
+    ],
+    "methods": {
+      "calendar.CalendarApp": "createAllDayEvent createAllDayEventSeries createCalendar createEvent createEventFromDescription createEventSeries setColor setDescription setHidden setName setSelected setTimeZone subscribeToCalendar",
+      "calendar.Calendar": "createAllDayEvent createAllDayEventSeries createEvent createEventFromDescription createEventSeries deleteCalendar setColor setDescription setHidden setName setSelected setTimeZone unsubscribeFromCalendar",
+      "calendar.CalendarEvent": "addEmailReminder addGuest addPopupReminder addSmsReminder deleteEvent deleteTag getGuestByEmail removeAllReminders removeGuest resetRemindersToDefault setAllDayDate setAllDayDates setAnyoneCanAddSelf setColor setDescription setGuestsCanInviteOthers setGuestsCanModify setGuestsCanSeeGuests setLocation setTag setTime setTitle setTransparency setVisibility"
+    }
+  },
+  {
+    "scopes": [
+      "calendar.readonly",
+      "calendar",
+      "https://www.google.com/calendar/feeds"
+    ],
+    "methods": {
+      "calendar.CalendarApp": "getAllCalendars getAllOwnedCalendars getCalendarById getCalendarsByName getColor getDefaultCalendar getDescription getEventById getEventSeriesById getEvents getEventsForDay getId getName getOwnedCalendarById getOwnedCalendarsByName getTimeZone isHidden isMyPrimaryCalendar isOwnedByMe isSelected newRecurrence",
+      "calendar.Calendar": "getColor getDescription getEventById getEventSeriesById getEvents getEventsForDay getId getName getTimeZone isHidden isMyPrimaryCalendar isOwnedByMe isSelected",
+      "calendar.CalendarEvent": "anyoneCanAddSelf getAllDayEndDate getAllDayStartDate getAllTagKeys getColor getCreators getDateCreated getDescription getEmailReminders getEndTime getEventSeries getEventType getGuestList getId getLastUpdated getLocation getMyStatus getOriginalCalendarId getPopupReminders getSmsReminders getStartTime getTag getTitle getTransparency getVisibility guestsCanInviteOthers guestsCanModify guestsCanSeeGuests isAllDayEvent isOwnedByMe isRecurringEvent setMyStatus"
+    }
+  },
+  {
+    "scopes": [
+      "documents"
+    ],
+    "methods": {
+      "document.DocumentApp": "create openById openByUrl"
+    }
+  },
+  {
+    "scopes": [
+      "documents.currentonly",
+      "documents"
+    ],
+    "methods": {
+      "document.DocumentApp": "getActiveDocument",
+      "document.Document": "addBookmark addEditor addEditors addFooter addHeader addNamedRange addViewer addViewers getActiveTab getBody getBookmark getBookmarks getCursor getEditors getFooter getFootnotes getHeader getId getLanguage getName getNamedRangeById getNamedRanges getSelection getSupportedLanguageCodes getTab getTabs getUrl getViewers newPosition newRange removeEditor removeViewer saveAndClose setActiveTab setCursor setLanguage setName setSelection",
+      "document.Body": "appendHorizontalRule appendImage appendListItem appendPageBreak appendParagraph appendTable copy findElement findText getAttributes getChild getChildIndex getFootnotes getHeadingAttributes getImages getLinkUrl getListItems getMarginBottom getMarginLeft getMarginRight getMarginTop getNextSibling getNumChildren getPageHeight getPageWidth getParagraphs getParent getPreviousSibling getTables getText getTextAlignment getType insertHorizontalRule insertImage insertListItem insertPageBreak insertParagraph insertTable isAtDocumentEnd removeChild replaceText setAttributes setHeadingAttributes setLinkUrl setMarginBottom setMarginLeft setMarginRight setMarginTop setPageHeight setPageWidth setText setTextAlignment",
+      "script.TriggerBuilder": "forDocument"
+    }
+  },
+  {
+    "scopes": [
+      "drive"
+    ],
+    "methods": {
+      "drive.DriveApp": "addFile addFolder createFile createFolder createShortcut createShortcutForTargetIdAndResourceKey enforceSingleParent removeFile removeFolder",
+      "drive.File": "addCommenter addCommenters addEditor addEditors addViewer addViewers makeCopy moveTo removeCommenter removeEditor removeViewer revokePermissions setContent setDescription setName setOwner setSecurityUpdateEnabled setShareableByEditors setSharing setStarred setTrashed",
+      "drive.Folder": "addEditor addEditors addFile addFolder addViewer addViewers createFile createFolder createShortcut createShortcutForTargetIdAndResourceKey moveTo removeEditor removeFile removeFolder removeViewer revokePermissions setDescription setName setOwner setSecurityUpdateEnabled setShareableByEditors setSharing setStarred setTrashed"
+    }
+  },
+  {
+    "scopes": [
+      "drive.readonly",
+      "drive"
+    ],
+    "methods": {
+      "drive.DriveApp": "getFileById getFileByIdAndResourceKey getFiles getFilesByName getFilesByType getFolderById getFolderByIdAndResourceKey getFolders getFoldersByName getRootFolder getStorageLimit getStorageUsed getTrashedFiles getTrashedFolders searchFiles searchFolders",
+      "drive.File": "getAccess getDateCreated getDescription getDownloadUrl getEditors getId getLastUpdated getMimeType getName getOwner getParents getResourceKey getSecurityUpdateEligible getSecurityUpdateEnabled getSharingAccess getSharingPermission getSize getTargetResourceKey getThumbnail getUrl getViewers isShareableByEditors isStarred isTrashed",
+      "drive.Folder": "getAccess getDateCreated getDescription getEditors getFiles getFilesByName getFilesByType getFolders getFoldersByName getId getLastUpdated getName getOwner getParents getResourceKey getSecurityUpdateEligible getSecurityUpdateEnabled getSharingAccess getSharingPermission getSize getUrl getViewers isShareableByEditors isStarred isTrashed searchFiles searchFolders"
+    }
+  },
+  {
+    "scopes": [
+      "forms"
+    ],
+    "methods": {
+      "forms.FormApp": "create openById openByUrl"
+    }
+  },
+  {
+    "scopes": [
+      "forms.currentonly",
+      "forms"
+    ],
+    "methods": {
+      "forms.FormApp": "getActiveForm",
+      "forms.Form": "addCheckboxGridItem addCheckboxItem addDateItem addDateTimeItem addDurationItem addEditor addEditors addGridItem addImageItem addListItem addMultipleChoiceItem addPageBreakItem addParagraphTextItem addPublishedReader addPublishedReaders addRatingItem addScaleItem addSectionHeaderItem addTextItem addTimeItem addVideoItem canEditResponse collectsEmail createResponse deleteAllResponses deleteItem deleteResponse getConfirmationMessage getCustomClosedFormMessage getDescription getDestinationId getDestinationType getEditUrl getEditors getId getItemById getItems getPublishedReaders getPublishedUrl getResponse getResponses getShuffleQuestions getSummaryUrl getTitle hasLimitOneResponsePerUser hasProgressBar hasRespondAgainLink isAcceptingResponses isPublished isPublishingSummary isQuiz moveItem removeDestination removeEditor removePublishedReader setAcceptingResponses setAllowResponseEdits setCollectEmail setConfirmationMessage setCustomClosedFormMessage setDescription setDestination setIsQuiz setLimitOneResponsePerUser setProgressBar setPublished setPublishingSummary setRequireLogin setShowLinkToRespondAgain setShuffleQuestions setTitle shortenFormUrl submitGrades supportsAdvancedResponderPermissions",
+      "forms.FormResponse": "getEditResponseUrl getGradableItemResponses getId getItemResponses getRespondentEmail getTimestamp submit toPrefilledUrl withItemGrade withItemResponse",
+      "script.TriggerBuilder": "forForm"
+    }
+  },
+  {
+    "scopes": [
+      "https://mail.google.com/"
+    ],
+    "methods": {
+      "gmail.GmailApp": "createDraft createLabel deleteLabel getAliases getChatThreads getDraft getDraftMessages getDrafts getInboxThreads getInboxUnreadCount getMessageById getMessagesForThread getMessagesForThreads getPriorityInboxThreads getPriorityInboxUnreadCount getSpamThreads getSpamUnreadCount getStarredThreads getStarredUnreadCount getThreadById getTrashThreads getUserLabelByName getUserLabels markMessageRead markMessageUnread markMessagesRead markMessagesUnread markThreadImportant markThreadRead markThreadUnimportant markThreadUnread markThreadsImportant markThreadsRead markThreadsUnimportant markThreadsUnread moveMessageToTrash moveMessagesToTrash moveThreadToArchive moveThreadToInbox moveThreadToSpam moveThreadToTrash moveThreadsToArchive moveThreadsToInbox moveThreadsToSpam moveThreadsToTrash refreshMessage refreshMessages refreshThread refreshThreads search sendEmail setCurrentMessageAccessToken starMessage starMessages unstarMessage unstarMessages",
+      "gmail.GmailDraft": "deleteDraft getId getMessage getMessageId send update",
+      "gmail.GmailLabel": "addToThread addToThreads deleteLabel getId getName getThreads getUnreadCount removeFromThread removeFromThreads",
+      "gmail.GmailMessage": "createDraftReply createDraftReplyAll forward getAttachments getBcc getBody getCc getDate getFrom getHeader getPlainBody getRawContent getReplyTo getSubject getThread getTo isDraft isInInbox isInPriorityInbox isUnread markRead markUnread moveToTrash refresh reply replyAll star unstar",
+      "gmail.GmailThread": "addLabel createDraftReply createDraftReplyAll getFirstMessageSubject getLabels getLastMessageDate getMessageCount getMessages hasStarredMessages isImportant isInChats isInInbox isInPriorityInbox isInSpam isInTrash isUnread markImportant markRead markUnimportant markUnread moveToArchive moveToInbox moveToSpam moveToTrash refresh removeLabel reply replyAll"
+    }
+  },
+  {
+    "scopes": [
+      "groups"
+    ],
+    "methods": {
+      "groups.GroupsApp": "getGroupByEmail getGroups",
+      "groups.Group": "getEmail getGroups getRole getRoles getUsers hasGroup hasUser"
+    }
+  },
+  {
+    "scopes": [
+      "sqlservice"
+    ],
+    "methods": {
+      "jdbc.Jdbc": "getCloudSqlConnection"
+    }
+  },
+  {
+    "scopes": [
+      "script.external_request"
+    ],
+    "methods": {
+      "jdbc.Jdbc": "getConnection",
+      "url-fetch.UrlFetchApp": "fetch fetchAll getRequest"
+    }
+  },
+  {
+    "scopes": [
+      "script.send_mail"
+    ],
+    "methods": {
+      "mail.MailApp": "getRemainingDailyQuota sendEmail"
+    }
+  },
+  {
+    "scopes": [
+      "script.scriptapp"
+    ],
+    "methods": {
+      "script.ScriptApp": "deleteTrigger getProjectTriggers getScriptTriggers getUserTriggers newTrigger",
+      "script.TriggerBuilder": "timeBased"
+    }
+  },
+  {
+    "scopes": [
+      "spreadsheets.currentonly",
+      "spreadsheets"
+    ],
+    "methods": {
+      "script.TriggerBuilder": "forSpreadsheet",
+      "spreadsheet.SpreadsheetApp": "getActive getActiveRange getActiveRangeList getActiveSheet getActiveSpreadsheet getCurrentCell getSelection setActiveRangeList setCurrentCell",
+      "spreadsheet.Spreadsheet": "addDeveloperMetadata addEditor addEditors addMenu addViewer addViewers appendRow autoResizeColumn copy deleteActiveSheet deleteColumn deleteColumns deleteRow deleteRows deleteSheet duplicateActiveSheet getActiveCell getActiveRange getActiveRangeList getBandings getColumnWidth getCurrentCell getDataRange getDataSourceFormulas getDataSourcePivotTables getDataSourceRefreshSchedules getDataSourceSheets getDataSourceTables getDataSources getDeveloperMetadata getEditors getFormUrl getFrozenColumns getFrozenRows getImages getIterativeCalculationConvergenceThreshold getLastColumn getLastRow getMaxIterativeCalculationCycles getName getNamedRanges getOwner getPredefinedSpreadsheetThemes getProtections getRange getRangeList getRecalculationInterval getRowHeight getSelection getSheetId getSheetName getSheetProtection getSheetValues getSpreadsheetLocale getSpreadsheetTheme getSpreadsheetTimeZone getUrl getViewers hideColumn hideRow insertColumnAfter insertColumnBefore insertColumnsAfter insertColumnsBefore insertDataSourceSheet insertImage insertRowAfter insertRowBefore insertRowsAfter insertRowsBefore insertSheet insertSheetWithDataSourceTable isAnonymousView isAnonymousWrite isColumnHiddenByUser isIterativeCalculationEnabled isRowHiddenByFilter isRowHiddenByUser moveActiveSheet moveChartToObjectSheet refreshAllDataSources removeEditor removeMenu removeNamedRange removeViewer rename renameActiveSheet resetSpreadsheetTheme setActiveRange setActiveRangeList setActiveSelection setActiveSheet setAnonymousAccess setColumnWidth setCurrentCell setFrozenColumns setFrozenRows setIterativeCalculationConvergenceThreshold setIterativeCalculationEnabled setMaxIterativeCalculationCycles setNamedRange setRecalculationInterval setRowHeight setSheetProtection setSpreadsheetLocale setSpreadsheetTheme setSpreadsheetTimeZone sort toast unhideColumn unhideRow updateMenu waitForAllDataExecutionsCompletion",
+      "spreadsheet.Sheet": "addDeveloperMetadata appendRow asDataSourceSheet autoResizeColumn autoResizeColumns autoResizeRows clear clearConditionalFormatRules clearContents clearFormats clearNotes collapseAllColumnGroups collapseAllRowGroups copyTo deleteColumn deleteColumns deleteRow deleteRows expandAllColumnGroups expandAllRowGroups expandColumnGroupsUpToDepth expandRowGroupsUpToDepth getActiveCell getActiveRange getActiveRangeList getBandings getCharts getColumnGroup getColumnGroupControlPosition getColumnGroupDepth getColumnWidth getConditionalFormatRules getCurrentCell getDataRange getDataSourceFormulas getDataSourcePivotTables getDataSourceTables getDeveloperMetadata getDrawings getFilter getFormUrl getFrozenColumns getFrozenRows getImages getIndex getLastColumn getLastRow getMaxColumns getMaxRows getName getNamedRanges getParent getPivotTables getProtections getRange getRangeList getRowGroup getRowGroupControlPosition getRowGroupDepth getRowHeight getSelection getSheetId getSheetName getSheetProtection getSheetValues getSlicers getTabColor getTabColorObject getType hasHiddenGridlines hideColumn hideColumns hideRow hideRows hideSheet insertChart insertColumnAfter insertColumnBefore insertColumns insertColumnsAfter insertColumnsBefore insertImage insertRowAfter insertRowBefore insertRows insertRowsAfter insertRowsBefore insertSlicer isColumnHiddenByUser isRightToLeft isRowHiddenByFilter isRowHiddenByUser isSheetHidden moveColumns moveRows protect removeChart setActiveRange setActiveRangeList setActiveSelection setColumnGroupControlPosition setColumnWidth setColumnWidths setConditionalFormatRules setCurrentCell setFrozenColumns setFrozenRows setHiddenGridlines setName setRightToLeft setRowGroupControlPosition setRowHeight setRowHeights setRowHeightsForced setSheetProtection setTabColor setTabColorObject showColumns showRows showSheet sort unhideColumn unhideRow updateChart",
+      "spreadsheet.Range": "activateAsCurrentCell addDeveloperMetadata applyColumnBanding applyRowBanding autoFill autoFillToNeighbor breakApart canEdit check clear clearContent clearDataValidations clearFormat clearNote collapseGroups copyFormatToRange copyTo copyValuesToRange createDataSourcePivotTable createDataSourceTable createFilter createPivotTable deleteCells expandGroups getA1Notation getBackground getBackgroundObject getBackgroundObjects getBackgrounds getBandings getCell getColumn getDataRegion getDataSourceFormula getDataSourceFormulas getDataSourcePivotTables getDataSourceTables getDataSourceUrl getDataValidation getDataValidations getDeveloperMetadata getDisplayValue getDisplayValues getFilter getFontColor getFontColorObject getFontColorObjects getFontColors getFontFamilies getFontFamily getFontLine getFontLines getFontSize getFontSizes getFontStyle getFontStyles getFontWeight getFontWeights getFormula getFormulaR1C1 getFormulas getFormulasR1C1 getGridId getHeight getHorizontalAlignment getHorizontalAlignments getLastColumn getLastRow getNextDataCell getNote getNotes getNumColumns getNumRows getNumberFormat getNumberFormats getRichTextValue getRichTextValues getRow getRowIndex getSheet getTextDirection getTextDirections getTextRotation getTextRotations getTextStyle getTextStyles getValue getValues getVerticalAlignment getVerticalAlignments getWidth getWrap getWrapStrategies getWrapStrategy getWraps insertCells insertCheckboxes isBlank isChecked isDataValid isDataValidForAll isEndColumnBounded isEndRowBounded isStartColumnBounded isStartRowBounded merge mergeAcross mergeVertically moveTo protect randomize removeCheckboxes removeDuplicates setBackground setBackgroundObject setBackgroundObjects setBackgroundRGB setBackgrounds setBorder setDataValidation setDataValidations setFontColor setFontColorObject setFontColorObjects setFontColors setFontFamilies setFontFamily setFontLine setFontLines setFontSize setFontSizes setFontStyle setFontStyles setFontWeight setFontWeights setFormula setFormulaR1C1 setFormulas setFormulasR1C1 setHorizontalAlignment setHorizontalAlignments setNote setNotes setNumberFormat setNumberFormats setRichTextValue setRichTextValues setShowHyperlink setTextDirection setTextDirections setTextRotation setTextRotations setTextStyle setTextStyles setValue setValues setVerticalAlignment setVerticalAlignments setVerticalText setWrap setWrapStrategies setWrapStrategy setWraps shiftColumnGroupDepth shiftRowGroupDepth sort splitTextToColumns trimWhitespace uncheck"
+    }
+  },
+  {
+    "scopes": [
+      "calendar.readonly",
+      "calendar",
+      "calendar.events",
+      "calendar.events.readonly",
+      "https://www.google.com/calendar/feeds"
+    ],
+    "methods": {
+      "script.TriggerBuilder": "forUserCalendar"
+    }
+  },
+  {
+    "scopes": [
+      "presentations"
+    ],
+    "methods": {
+      "slides.SlidesApp": "create openById openByUrl"
+    }
+  },
+  {
+    "scopes": [
+      "presentations.currentonly",
+      "presentations"
+    ],
+    "methods": {
+      "slides.SlidesApp": "getActivePresentation",
+      "slides.Presentation": "addEditor addEditors addViewer addViewers appendSlide getEditors getId getLayouts getMasters getName getNotesMaster getNotesPageHeight getNotesPageWidth getPageElementById getPageHeight getPageWidth getSelection getSlideById getSlides getUrl getViewers insertSlide removeEditor removeViewer replaceAllText saveAndClose setName",
+      "slides.Slide": "duplicate getBackground getColorScheme getGroups getImages getLayout getLines getNotesPage getObjectId getPageElementById getPageElements getPageType getPlaceholder getPlaceholders getShapes getSheetsCharts getSlideLinkingMode getSourcePresentationId getSourceSlideObjectId getTables getVideos getWordArts group insertGroup insertImage insertLine insertPageElement insertShape insertSheetsChart insertSheetsChartAsImage insertTable insertTextBox insertVideo insertWordArt isSkipped move refreshSlide remove replaceAllText selectAsCurrentPage setSkipped unlink"
+    }
+  },
+  {
+    "scopes": [
+      "spreadsheets"
+    ],
+    "methods": {
+      "spreadsheet.SpreadsheetApp": "create open openById openByUrl"
+    }
+  },
+  {
+    "scopes": [
+      "bigquery.readonly"
+    ],
+    "methods": {
+      "spreadsheet.SpreadsheetApp": "enableAllDataSourcesExecution enableBigQueryExecution"
+    }
+  },
+  {
+    "scopes": [
+      "calendar.events.readonly",
+      "calendar",
+      "calendar.app.created",
+      "calendar.events",
+      "calendar.events.freebusy",
+      "calendar.events.owned",
+      "calendar.events.owned.readonly",
+      "calendar.events.public.readonly",
+      "calendar.readonly"
+    ],
+    "methods": {
+      "calendar_v3.EventsCollection": "get instances list"
+    }
+  },
+  {
+    "scopes": [
+      "calendar.events",
+      "calendar",
+      "calendar.app.created",
+      "calendar.events.owned"
+    ],
+    "methods": {
+      "calendar_v3.EventsCollection": "insert patch remove update"
+    }
+  },
+  {
+    "scopes": [
+      "documents.readonly",
+      "documents",
+      "drive",
+      "drive.file",
+      "drive.readonly"
+    ],
+    "methods": {
+      "docs_v1.DocumentsCollection": "get"
+    }
+  },
+  {
+    "scopes": [
+      "documents",
+      "drive",
+      "drive.file"
+    ],
+    "methods": {
+      "docs_v1.DocumentsCollection": "batchUpdate create"
+    }
+  },
+  {
+    "scopes": [
+      "drive.metadata.readonly",
+      "drive",
+      "drive.appdata",
+      "drive.file",
+      "drive.meet.readonly",
+      "drive.metadata",
+      "drive.photos.readonly",
+      "drive.readonly"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "list"
+    }
+  },
+  {
+    "scopes": [
+      "drive.readonly",
+      "drive",
+      "drive.appdata",
+      "drive.file",
+      "drive.meet.readonly",
+      "drive.metadata",
+      "drive.metadata.readonly",
+      "drive.photos.readonly"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "get"
+    }
+  },
+  {
+    "scopes": [
+      "drive.readonly",
+      "drive",
+      "drive.file",
+      "drive.meet.readonly"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "export"
+    }
+  },
+  {
+    "scopes": [
+      "drive.file",
+      "drive",
+      "drive.appdata"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "create"
+    }
+  },
+  {
+    "scopes": [
+      "drive.file",
+      "drive",
+      "drive.appdata",
+      "drive.metadata",
+      "drive.scripts"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "update"
+    }
+  },
+  {
+    "scopes": [
+      "drive.file",
+      "drive",
+      "drive.appdata",
+      "drive.photos.readonly"
+    ],
+    "methods": {
+      "drive_v3.FilesCollection": "copy"
+    }
+  },
+  {
+    "scopes": [
+      "gmail.send",
+      "https://mail.google.com/",
+      "gmail.addons.current.action.compose",
+      "gmail.compose",
+      "gmail.modify",
+      "gmail.send.self"
+    ],
+    "methods": {
+      "gmail_v1.MessagesCollection": "send"
+    }
+  },
+  {
+    "scopes": [
+      "gmail.messages.readonly",
+      "https://mail.google.com/",
+      "gmail.addons.current.message.action",
+      "gmail.addons.current.message.metadata",
+      "gmail.addons.current.message.readonly",
+      "gmail.messages",
+      "gmail.metadata",
+      "gmail.modify",
+      "gmail.readonly"
+    ],
+    "methods": {
+      "gmail_v1.MessagesCollection": "get",
+      "gmail_v1.ThreadsCollection": "get"
+    }
+  },
+  {
+    "scopes": [
+      "gmail.messages.readonly",
+      "https://mail.google.com/",
+      "gmail.messages",
+      "gmail.metadata",
+      "gmail.modify",
+      "gmail.readonly"
+    ],
+    "methods": {
+      "gmail_v1.MessagesCollection": "list",
+      "gmail_v1.ThreadsCollection": "list"
+    }
+  },
+  {
+    "scopes": [
+      "gmail.settings.basic",
+      "https://mail.google.com/",
+      "gmail.modify",
+      "gmail.readonly"
+    ],
+    "methods": {
+      "gmail_v1.SendAsCollection": "get list"
+    }
+  },
+  {
+    "scopes": [
+      "spreadsheets.readonly",
+      "drive",
+      "drive.file",
+      "drive.readonly",
+      "spreadsheets"
+    ],
+    "methods": {
+      "sheets_v4.SpreadsheetsCollection": "get",
+      "sheets_v4.ValuesCollection": "batchGet get"
+    }
+  },
+  {
+    "scopes": [
+      "spreadsheets",
+      "drive",
+      "drive.file"
+    ],
+    "methods": {
+      "sheets_v4.SpreadsheetsCollection": "batchUpdate create",
+      "sheets_v4.ValuesCollection": "append batchUpdate clear update"
+    }
+  },
+  {
+    "scopes": [
+      "presentations.readonly",
+      "drive",
+      "drive.file",
+      "drive.readonly",
+      "presentations"
+    ],
+    "methods": {
+      "slides_v1.PresentationsCollection": "get"
+    }
+  },
+  {
+    "scopes": [
+      "presentations",
+      "drive",
+      "drive.file"
+    ],
+    "methods": {
+      "slides_v1.PresentationsCollection": "create"
+    }
+  },
+  {
+    "scopes": [
+      "presentations",
+      "drive",
+      "drive.file",
+      "drive.readonly",
+      "spreadsheets",
+      "spreadsheets.readonly"
+    ],
+    "methods": {
+      "slides_v1.PresentationsCollection": "batchUpdate"
+    }
+  }
+]
