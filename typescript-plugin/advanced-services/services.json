@@ -19,7 +19,7 @@
   { "userSymbol": "DoubleClickCampaigns", "version": "v4", "serviceId": "dfareporting" },
   { "userSymbol": "Drive", "version": "v3", "serviceId": "drive" },
   { "userSymbol": "DriveActivity", "version": "v2", "serviceId": "driveactivity" },
-  { "userSymbol": "DriveLabels", "version": "v2beta", "serviceId": "drivelabels" },
+  { "userSymbol": "DriveLabels", "version": "v2", "serviceId": "drivelabels" },
   { "userSymbol": "Gmail", "version": "v1", "serviceId": "gmail" },
   { "userSymbol": "People", "version": "v1", "serviceId": "peopleapi" },
   { "userSymbol": "Sheets", "version": "v4", "serviceId": "sheets" },
@@ -29,6 +29,6 @@
   { "userSymbol": "Tasks", "version": "v1", "serviceId": "tasks" },
   { "userSymbol": "WorkspaceEvents", "version": "v1", "serviceId": "workspaceevents" },
   { "userSymbol": "YouTube", "version": "v3", "serviceId": "youtube" },
-  { "userSymbol": "YouTubeAnalytics", "version": "v1", "serviceId": "youtubeAnalytics" },
+  { "userSymbol": "YouTubeAnalytics", "version": "v2", "serviceId": "youtubeAnalytics" },
   { "userSymbol": "YouTubeContentId", "version": "v1", "serviceId": "youtubePartner" }
 ]

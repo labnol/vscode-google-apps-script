@@ -15,7 +15,7 @@ const TSSERVER = require.resolve('typescript/lib/tsserver.js');
  * @param {object} [args] arguments for the command, besides the file
  * @returns {Promise<any>} the body of the server's reply
  */
-module.exports = function ask(files, open, command, args = {}) {
+module.exports = function askTsserver(files, open, command, args = {}) {
   const folder = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'apps-script-')));
   for (const [name, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });

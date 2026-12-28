@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const ask = require('./tsserver.js');
+const askTsserver = require('./ask-tsserver.js');
 
 /**
  * What the TypeScript server says `SpreadsheetApp` is, in a folder that holds `files`.
@@ -9,7 +9,7 @@ const ask = require('./tsserver.js');
  */
 async function typeOfSpreadsheetApp(files) {
   const code = { 'Code.js': 'SpreadsheetApp.getActiveSheet();\n' };
-  const reply = await ask({ ...code, ...files }, 'Code.js', 'quickinfo', { line: 1, offset: 1 });
+  const reply = await askTsserver({ ...code, ...files }, 'Code.js', 'quickinfo', { line: 1, offset: 1 });
   return reply?.displayString ?? '';
 }
 

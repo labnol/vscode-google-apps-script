@@ -2,7 +2,7 @@
   "name": "apps-script-types-plugin",
   "version": "1.0.0",
   "private": true,
-  "description": "TypeScript server plugin that adds the Google Apps Script types to Apps Script projects",
+  "description": "TypeScript server plugin that adds the Google Apps Script types to Apps Script projects and flags advanced services the manifest does not enable",
   "main": "index.js",
   "license": "MIT"
 }
