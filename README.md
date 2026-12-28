@@ -48,10 +48,6 @@ Extensions that the pack installed earlier stay on your computer after the updat
 - [Google Apps Script Snippets](https://www.labnol.org/topic/google-apps-script) - A library of useful Google Apps Script code snippets.
 - [Google Apps Script for Developers](https://www.youtube.com/watch?v=KxdCIbeO4Uk) - A guide to building Google Workspace add-ons inside Visual Studio Code.
 
-## Google Apps Script Developer
+## License
 
-[Amit Agarwal](https://www.labnol.org/about) is a web geek, Google Developers Expert, Google Cloud Champion Innovator, Microsoft MVP alumni and author of [labnol.org](https://www.labnol.org/), a popular tech how-to website.
-
-- Explore Google Workspace add-ons [Digital Inspiration](https://digitalinspiration.com/).
-- Reach him on Twitter [@labnol](https://twitter.com/labnol)
-- Send him an email `amit@labnol.org`
+[MIT](LICENSE.md) · Built by [Amit Agarwal](https://www.labnol.org/) at [Digital Inspiration](https://digitalinspiration.com/).
