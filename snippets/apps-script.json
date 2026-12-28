@@ -1,0 +1,81 @@
+{
+  "onOpen trigger with a custom menu": {
+    "prefix": "onOpen",
+    "description": "Simple trigger that adds a custom menu when the file opens",
+    "body": [
+      "function onOpen() {",
+      "  SpreadsheetApp.getUi()",
+      "    .createMenu('${1:Menu}')",
+      "    .addItem('${2:Item}', '${3:functionName}')",
+      "    .addToUi();",
+      "}"
+    ]
+  },
+  "onEdit trigger": {
+    "prefix": "onEdit",
+    "description": "Simple trigger that runs when a user edits a cell",
+    "body": [
+      "/**",
+      " * @param {GoogleAppsScript.Events.SheetsOnEdit} e",
+      " */",
+      "function onEdit(e) {",
+      "  const { range, value } = e;",
+      "  $0",
+      "}"
+    ]
+  },
+  "onInstall trigger": {
+    "prefix": "onInstall",
+    "description": "Simple trigger that runs when a user installs the add-on",
+    "body": ["function onInstall(e) {", "  onOpen(e);", "}"]
+  },
+  "doGet web app": {
+    "prefix": "doGet",
+    "description": "Web app entry point for GET requests",
+    "body": [
+      "/**",
+      " * @param {GoogleAppsScript.Events.DoGet} e",
+      " */",
+      "function doGet(e) {",
+      "  return HtmlService.createHtmlOutputFromFile('${1:index}');",
+      "}"
+    ]
+  },
+  "doPost web app": {
+    "prefix": "doPost",
+    "description": "Web app entry point for POST requests, with a JSON reply",
+    "body": [
+      "/**",
+      " * @param {GoogleAppsScript.Events.DoPost} e",
+      " */",
+      "function doPost(e) {",
+      "  const data = JSON.parse(e.postData.contents);",
+      "  $0",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(",
+      "    ContentService.MimeType.JSON",
+      "  );",
+      "}"
+    ]
+  },
+  "Custom function for Google Sheets": {
+    "prefix": "customfunction",
+    "description": "Function that can be called from a Google Sheets formula",
+    "body": [
+      "/**",
+      " * ${1:Describe what the function returns.}",
+      " *",
+      " * @param {${2:number}} ${3:input} ${4:The value to use.}",
+      " * @return {${5:number}} ${6:The result.}",
+      " * @customfunction",
+      " */",
+      "function ${7:NAME}(${3:input}) {",
+      "  return $0;",
+      "}"
+    ]
+  },
+  "Time-driven trigger": {
+    "prefix": "newTrigger",
+    "description": "Create a trigger that runs a function on a schedule",
+    "body": ["ScriptApp.newTrigger('${1:functionName}').timeBased().everyHours(${2:1}).create();"]
+  }
+}

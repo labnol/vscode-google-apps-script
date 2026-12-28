@@ -32,5 +32,31 @@
     "google cloud",
     "google sheets",
     "google workspace"
-  ]
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "javascript",
+        "extensions": [
+          ".gs"
+        ]
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "appsscript.json",
+        "url": "https://json.schemastore.org/appsscript.json"
+      },
+      {
+        "fileMatch": ".clasp.json",
+        "url": "https://json.schemastore.org/clasp.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "javascript",
+        "path": "./snippets/apps-script.json"
+      }
+    ]
+  }
 }
