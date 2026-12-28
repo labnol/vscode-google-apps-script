@@ -1,1 +1,1 @@
-exports.register = require('./quick-fix.js');
+module.exports = { register: require('./register.js') };

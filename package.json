@@ -36,8 +36,16 @@
   ],
   "main": "./extension/index.js",
   "activationEvents": [
-    "workspaceContains:**/appsscript.json"
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "contributes": {
     "languages": [
       {

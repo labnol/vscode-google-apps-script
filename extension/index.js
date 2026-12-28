@@ -1,7 +1,7 @@
 const advancedServices = require('./advanced-services');
 
 /**
- * Runs when a workspace holds an appsscript.json file.
+ * Runs when a JavaScript or TypeScript file opens.
  * @param {import('vscode').ExtensionContext} context
  */
 exports.activate = (context) => {

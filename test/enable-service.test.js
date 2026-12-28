@@ -16,7 +16,17 @@ test('keeps the services and libraries the manifest already has', () => {
   assert.deepEqual(manifest.dependencies, { libraries: [{ userSymbol: 'Lib' }], enabledAdvancedServices: [DRIVE, GMAIL] });
 });
 
-test('writes two-space JSON that ends with a newline', () => {
+test('leaves a manifest that already enables the service unchanged', () => {
+  const before = JSON.stringify({ dependencies: { enabledAdvancedServices: [DRIVE] } });
+  assert.equal(enableService(before, DRIVE), before);
+});
+
+test("keeps the manifest's indentation, and uses two spaces when it has none", () => {
+  assert.equal(enableService('{\n\t"timeZone": "Asia/Kolkata"\n}\n', DRIVE).split('\n')[1], '\t"timeZone": "Asia/Kolkata",');
   assert.equal(enableService('{}', DRIVE).split('\n')[1], '  "dependencies": {');
   assert.ok(enableService('{}', DRIVE).endsWith('}\n'));
+});
+
+test('throws on a manifest that is not valid JSON', () => {
+  assert.throws(() => enableService('{ "timeZone": ', DRIVE), SyntaxError);
 });
