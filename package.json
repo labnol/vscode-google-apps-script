@@ -18,7 +18,7 @@
     "theme": "dark"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "package": "npx @vscode/vsce package",
     "publish": "npx @vscode/vsce publish",
     "deploy": "npm run package && npm run publish"
