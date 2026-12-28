@@ -34,6 +34,10 @@
     "google sheets",
     "google workspace"
   ],
+  "main": "./extension/index.js",
+  "activationEvents": [
+    "workspaceContains:**/appsscript.json"
+  ],
   "contributes": {
     "languages": [
       {
