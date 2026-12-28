@@ -2,7 +2,7 @@
   "name": "google-apps-script",
   "displayName": "Google Apps Script",
   "description": "Build Google Apps Script projects in VS Code",
-  "version": "0.2.2",
+  "version": "1.0.0",
   "publisher": "labnol",
   "engines": {
     "vscode": "^1.90.0"
