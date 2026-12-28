@@ -36,12 +36,6 @@ Type a prefix in a JavaScript file and press `Tab`.
 
 Files that end in `.gs` open as JavaScript.
 
-## Upgrading from the extension pack
-
-Earlier versions of this extension were an extension pack that installed 19 general-purpose extensions, among them Vim, GitLens and the Dracula theme. The extension no longer installs any other extension.
-
-Extensions that the pack installed earlier stay on your computer after the update. Open the Extensions view and uninstall the ones you do not use.
-
 ## Google Apps Script Resources
 
 - [Apps Script Starter Kit](https://github.com/labnol/apps-script-starter) - A template for developing Google Apps Script projects locally with Vite and `@google/clasp`.
