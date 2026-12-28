@@ -1,4 +1,6 @@
 .github/**
 .gitignore
+images/**
+!images/icon.png
+test/**
 typescript-plugin/**
-**/*.test.js

@@ -8,11 +8,15 @@ The [Google Apps Script extension](https://marketplace.visualstudio.com/items?it
 
 `SpreadsheetApp`, `GmailApp`, `DriveApp` and the other Apps Script services get completions, parameter hints and inline documentation, without an `npm install`. The types come from [@types/google-apps-script](https://www.npmjs.com/package/@types/google-apps-script) and ship inside the extension.
 
+![Autocomplete for SpreadsheetApp.get, listing getActive, getActiveSheet and other matches, with the signature of getActive beside the list.](images/autocomplete.png)
+
 If your project installs its own copy of `@types/google-apps-script`, the extension loads your copy in place of the bundled one.
 
 ### Help with the manifest
 
 `appsscript.json` and `.clasp.json` get completions, hover documentation and validation, so a wrong value is underlined as you type.
+
+![The three valid runtimeVersion values offered inside appsscript.json.](images/manifest.png)
 
 ### Snippets
 
