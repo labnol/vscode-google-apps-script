@@ -30,4 +30,7 @@ jobs:
         run: npm test
 
       - name: Publish to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --githubBranch main
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --githubBranch main --skip-duplicate
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx@1.5.0 publish --trusted-publishing --skip-duplicate
