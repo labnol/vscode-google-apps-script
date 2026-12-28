@@ -2,7 +2,7 @@
   "name": "google-apps-script",
   "displayName": "Google Apps Script",
   "description": "Build Google Apps Script projects in VS Code",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "labnol",
   "engines": {
     "vscode": "^1.90.0"
@@ -39,7 +39,8 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onLanguage:html"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -107,9 +108,7 @@
   },
   "dependencies": {
     "@types/google-apps-script": "^2.0.19",
-    "apps-script-types-plugin": "file:./typescript-plugin"
-  },
-  "devDependencies": {
+    "apps-script-types-plugin": "file:./typescript-plugin",
     "typescript": "6.0.3"
   }
 }

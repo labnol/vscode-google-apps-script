@@ -26,6 +26,24 @@ If your project installs its own copy of `@types/google-apps-script`, the extens
 
 If the script uses a standard Google Cloud project, enable the API in that project as well.
 
+### Call server functions from HTML
+
+In an HTML file, type `google.script.run.` inside a `<script>` block to see the public functions in your Apps Script project. Suggestions also work after `withSuccessHandler()`, `withFailureHandler()` and `withUserObject()`.
+
+![VS Code suggests sendCampaign, sendPreview, sendReminder and sendTestEmail from Mail.gs as you type in Sidebar.html.](images/script-run.png)
+
+Type `(` to see the parameters and JSDoc, or press `F12` on the function name to open its server-side definition. VS Code flags misspelled names and private functions such as `sendEmail_()` that [HTML pages cannot call](https://developers.google.com/apps-script/guides/html/communication#private_functions).
+
+### Find broken function references
+
+Type a function name inside the quotes in `Menu.addItem()`, `ScriptApp.newTrigger()` or `Action.setFunctionName()`. Press `Ctrl+Space` for suggestions or `F12` to jump to the function, even if its file is closed.
+
+If the function is missing, open Quick Fix (`Cmd+.` on macOS or `Ctrl+.` on Windows and Linux) to correct a typo or create the function.
+
+![VS Code underlines sendEmals in a menu item and offers to change it to sendEmails or create the missing function.](images/handler-fixes.png)
+
+The check uses VS Code's JavaScript and TypeScript language service. It looks for top-level functions in the project and follows exports from `src/index.js` in the [Apps Script Starter Kit](https://github.com/labnol/apps-script-starter). It skips dynamic names, dotted names such as `Library.run`, and missing-function warnings in other module builds.
+
 ### Open your Apps Script project
 
 Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux) and type `Google Apps Script`. You can open the editor, executions, triggers or project settings in your browser, or copy the script ID to the clipboard.
