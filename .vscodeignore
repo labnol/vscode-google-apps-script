@@ -1,4 +1,4 @@
-.vscode/**
+.github/**
 .gitignore
 typescript-plugin/**
 **/*.test.js
