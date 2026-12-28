@@ -19,8 +19,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "package": "npx vsce package",
-    "publish": "npx vsce publish",
+    "package": "npx @vscode/vsce package",
+    "publish": "npx @vscode/vsce publish",
     "deploy": "npm run package && npm run publish"
   },
   "repository": {
