@@ -47,6 +47,33 @@
     }
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "googleAppsScript.openEditor",
+        "title": "Open in Apps Script Editor",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openExecutions",
+        "title": "Open Executions",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openTriggers",
+        "title": "Open Triggers",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openProjectSettings",
+        "title": "Open Project Settings",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.copyScriptId",
+        "title": "Copy Script ID",
+        "category": "Google Apps Script"
+      }
+    ],
     "languages": [
       {
         "id": "javascript",

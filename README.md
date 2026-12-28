@@ -26,6 +26,14 @@ If your project installs its own copy of `@types/google-apps-script`, the extens
 
 If the script uses a standard Google Cloud project, enable the API in that project as well.
 
+### Open your Apps Script project
+
+Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux) and type `Google Apps Script`. You can open the editor, executions, triggers or project settings in your browser, or copy the script ID to the clipboard.
+
+![VS Code with the Mail Merge project open in the Explorer and all five Google Apps Script commands in the Command Palette above Code.js.](images/project-commands.png)
+
+The commands read `scriptId` from the nearest `.clasp.json` in the active file's folder or a parent folder within the workspace. If there's no match, the extension uses the only project in the workspace or lets you choose one.
+
 ### Snippets
 
 Type a prefix in a JavaScript file and press `Tab`.
