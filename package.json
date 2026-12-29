@@ -19,9 +19,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "package": "npx @vscode/vsce package",
-    "publish": "npx @vscode/vsce publish",
-    "deploy": "npm run package && npm run publish"
+    "package": "npx @vscode/vsce package --githubBranch main"
   },
   "repository": {
     "type": "git",
