@@ -1,4 +1,5 @@
-const { checkAdvancedServices } = require('./advanced-services');
+const checkHandlers = require('./handlers');
+const checkManifest = require('./check-manifest.js');
 const findTypes = require('./find-types.js');
 const isAppsScriptProject = require('./is-apps-script-project.js');
 
@@ -8,7 +9,7 @@ const projectsDone = new WeakSet();
 /**
  * TypeScript server plugin. It adds the Apps Script types to every Apps
  * Script project, so services such as SpreadsheetApp autocomplete without an
- * npm install, and it flags advanced services the manifest does not enable.
+ * npm install, and checks advanced services, OAuth scopes and callback names.
  */
 module.exports = function init({ typescript }) {
   return {
@@ -18,12 +19,14 @@ module.exports = function init({ typescript }) {
       projectsDone.add(project);
 
       const folder = project.getCurrentDirectory();
+      const service = checkManifest(typescript, info);
       if (isAppsScriptProject(folder)) {
         const types = findTypes(folder);
         const getScriptFileNames = languageServiceHost.getScriptFileNames.bind(languageServiceHost);
         languageServiceHost.getScriptFileNames = () => [...getScriptFileNames(), types];
+        return checkHandlers(typescript, info, service);
       }
-      return checkAdvancedServices(typescript, info);
+      return service;
     },
   };
 };

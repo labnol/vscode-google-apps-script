@@ -2,7 +2,7 @@
   "name": "google-apps-script",
   "displayName": "Google Apps Script",
   "description": "Build Google Apps Script projects in VS Code",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publisher": "labnol",
   "engines": {
     "vscode": "^1.90.0"
@@ -19,9 +19,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "package": "npx @vscode/vsce package",
-    "publish": "npx @vscode/vsce publish",
-    "deploy": "npm run package && npm run publish"
+    "package": "npx @vscode/vsce package --githubBranch main"
   },
   "repository": {
     "type": "git",
@@ -39,7 +37,8 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onLanguage:html"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -47,6 +46,33 @@
     }
   },
   "contributes": {
+    "commands": [
+      {
+        "command": "googleAppsScript.openEditor",
+        "title": "Open in Apps Script Editor",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openExecutions",
+        "title": "Open Executions",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openTriggers",
+        "title": "Open Triggers",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.openProjectSettings",
+        "title": "Open Project Settings",
+        "category": "Google Apps Script"
+      },
+      {
+        "command": "googleAppsScript.copyScriptId",
+        "title": "Copy Script ID",
+        "category": "Google Apps Script"
+      }
+    ],
     "languages": [
       {
         "id": "javascript",
@@ -80,9 +106,7 @@
   },
   "dependencies": {
     "@types/google-apps-script": "^2.0.19",
-    "apps-script-types-plugin": "file:./typescript-plugin"
-  },
-  "devDependencies": {
+    "apps-script-types-plugin": "file:./typescript-plugin",
     "typescript": "6.0.3"
   }
 }
