@@ -2,6 +2,18 @@
 
 The [Google Apps Script extension](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script) adds Apps Script support to Visual Studio Code. It turns on when the folder you open has an `appsscript.json` or `.clasp.json` file, at the top level or one folder down such as `src`, and there is nothing to configure.
 
+## Installation
+
+**[Install Google Apps Script from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script)** for VS Code 1.90 or later.
+
+### Install from a VSIX file
+
+For Antigravity and other editors based on VS Code, use the steps below if your editor supports VSIX installation.
+
+1. Download the `.vsix` file from the [latest release](https://github.com/labnol/vscode-google-apps-script/releases/latest).
+2. Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux).
+3. Run **Extensions: Install from VSIX…** and select the downloaded file.
+
 ## Features
 
 ### Autocomplete for Apps Script services
