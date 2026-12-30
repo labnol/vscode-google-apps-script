@@ -29,13 +29,33 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Reuse the released VSIX if this version already exists
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            gh release download "$tag" --pattern '*.vsix'
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Release $tag already exists, so this run reuses its VSIX and builds nothing new."
+          fi
+
       - name: Package the VSIX
+        if: steps.release.outputs.exists != 'true'
         run: npx --yes @vscode/vsce@4.1.1 package --githubBranch main
 
       - name: Publish to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath *.vsix
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath *.vsix
 
       - name: Create the GitHub release with the VSIX
+        if: steps.release.outputs.exists != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$(node -p "require('./package.json').version")" *.vsix --target "$GITHUB_SHA" --generate-notes
+          TAG: ${{ steps.release.outputs.tag }}
+        run: gh release create "$TAG" *.vsix --target "$GITHUB_SHA" --generate-notes
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx@1.5.0 publish --trusted-publishing --skip-duplicate --packagePath *.vsix
