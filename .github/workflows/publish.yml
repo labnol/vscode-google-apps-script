@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      attestations: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,23 +40,35 @@ jobs:
           tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
           if grep -Fxq "$tag" <<< "$tags"; then
             gh release download "$tag" --pattern '*.vsix'
+            gh attestation verify ./*.vsix --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/publish.yml" \
+              --source-ref refs/heads/main || {
+                echo "::error::The VSIX in release $tag could not be verified as built by this workflow on main, so nothing is published."
+                exit 1
+              }
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Release $tag already exists, so this run reuses its VSIX and builds nothing new."
+            echo "::notice::Release $tag already exists, so this run reuses its verified VSIX and builds nothing new."
           fi
 
       - name: Package the VSIX
         if: steps.release.outputs.exists != 'true'
         run: npx --no-install vsce package --githubBranch main
 
+      - name: Attest that this workflow built the VSIX
+        if: steps.release.outputs.exists != 'true'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: '*.vsix'
+
       - name: Publish to Visual Studio Marketplace
-        run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath *.vsix
+        run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath ./*.vsix
 
       - name: Create the GitHub release with the VSIX
         if: steps.release.outputs.exists != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag }}
-        run: gh release create "$TAG" *.vsix --target "$GITHUB_SHA" --generate-notes
+        run: gh release create "$TAG" ./*.vsix --target "$GITHUB_SHA" --generate-notes
 
       - name: Publish to Open VSX
-        run: npx --no-install ovsx publish --trusted-publishing --skip-duplicate --packagePath *.vsix
+        run: npx --no-install ovsx publish --trusted-publishing --skip-duplicate --packagePath ./*.vsix
