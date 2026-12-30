@@ -6,11 +6,11 @@ The [Google Apps Script extension](https://marketplace.visualstudio.com/items?it
 
 **[Install Google Apps Script from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script)** for VS Code 1.90 or later.
 
-The extension is also available on the [Open VSX Registry](https://open-vsx.org/extension/labnol/google-apps-script).
+The extension is also available on the [Open VSX Registry](https://open-vsx.org/extension/labnol/google-apps-script). Install it directly in [Antigravity](https://labnol.github.io/vscode-google-apps-script/install/?editor=antigravity), [Cursor](https://labnol.github.io/vscode-google-apps-script/install/?editor=cursor) or [Grok Build](https://labnol.github.io/vscode-google-apps-script/install/?editor=grok-build).
 
 ### Install from a VSIX file
 
-For Antigravity and other editors based on VS Code, use the steps below if your editor supports VSIX installation.
+For other editors based on VS Code, use the steps below if your editor supports VSIX installation.
 
 1. Download the `.vsix` file from the [latest release](https://github.com/labnol/vscode-google-apps-script/releases/latest).
 2. Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux).
