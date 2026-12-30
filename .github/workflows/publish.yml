@@ -40,6 +40,7 @@ jobs:
           if grep -Fxq "$tag" <<< "$tags"; then
             gh release download "$tag" --pattern '*.vsix'
             echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Release $tag already exists, so this run reuses its VSIX and builds nothing new."
           fi
 
       - name: Package the VSIX
