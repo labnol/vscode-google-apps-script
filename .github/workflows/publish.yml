@@ -24,7 +24,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run tests
         run: npm test
@@ -45,10 +45,10 @@ jobs:
 
       - name: Package the VSIX
         if: steps.release.outputs.exists != 'true'
-        run: npx --yes @vscode/vsce@4.1.1 package --githubBranch main
+        run: npx --no-install vsce package --githubBranch main
 
       - name: Publish to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath *.vsix
+        run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath *.vsix
 
       - name: Create the GitHub release with the VSIX
         if: steps.release.outputs.exists != 'true'
@@ -58,4 +58,4 @@ jobs:
         run: gh release create "$TAG" *.vsix --target "$GITHUB_SHA" --generate-notes
 
       - name: Publish to Open VSX
-        run: npx --yes ovsx@1.5.0 publish --trusted-publishing --skip-duplicate --packagePath *.vsix
+        run: npx --no-install ovsx publish --trusted-publishing --skip-duplicate --packagePath *.vsix
